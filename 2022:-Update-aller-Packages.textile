@@ -1,3 +1,46 @@
+*_Branch:_* dev-update-dependencies
+
 *Achtung:* Durch die neuen Packages ist trotz der reduzierten Anzahl (184 vs 259) die Größe des Zip-Archivs von ca. 70 MiB auf ca. 100 MiB angestiegen.
 
-_Beachte_: Das Paket showdown ist recht alt und bringt deshalb veraltete Dependcies mit (y18n und yargs-parser)!
+_Beachte_: Das Paket *showdown* ist recht alt und bringt deshalb veraltete Dependencies mit (y18n und yargs-parser)!
+
+h2. Packages die nicht (ohne weiteres) auf die letzte Major-Version geupdatet werden können
+
+h3. Bootstrap
+
+*5.1.3 Probleme:*
+* kein jQuery
+* Wechsel zu ES6, müsste irgendwie mit Babel übersetzt werden (require ersetzt durch import) -> sehr aufwendig
+* s. a.
+** "https://getbootstrap.com/docs/5.0/migration/":https://getbootstrap.com/docs/5.0/migration/
+** "https://medium.com/@pativancarrasco/why-your-es6-syntax-doesnt-work-in-node-js-and-how-to-fix-it-161f0708f1ad":https://medium.com/@pativancarrasco/why-your-es6-syntax-doesnt-work-in-node-js-and-how-to-fix-it-161f0708f1ad
+
+Deshalb Installation der neuesten 4er Version mit:
+@npm i bootstrap@4.6.0@
+@npm install --save popper.js@
+
+*Problem Farben:*
+* @app/views/body.html@ -> @bg-faded@ war beta, wurde ersetzt durch @bg-light@
+
+h3. SQL.js
+
+*1.X (hier 1.6.2) Problem*:
+* Paket wird anders geladen:
+** @const initSqlJs = require('../node_modules/sql.js/dist/sql-wasm.js')@
+** @const SQL = initSqlJs()@
+* DBs werden anders geladen (_Version 1.0 of sql.js must be loaded asynchronously, whereas asm.js was able to be loaded synchronously._ -> https://github.com/sql-js/sql.js/)
+** Await: laden auch mit await x().then() immer noch async
+*** "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await":https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await
+** Paket deasync wäre eventuell Lösung ("https://stackoverflow.com/questions/9884418/how-can-i-make-this-call-to-request-in-nodejs-synchronous":https://stackoverflow.com/questions/9884418/how-can-i-make-this-call-to-request-in-nodejs-synchronous) läuft aber nicht
+** Alternative für SQL.js komplett: https://www.npmjs.com/package/sqlite-sync
+
+h2. Notizen zu nützlichen Kommandos zum Updaten:
+* Anzeige veralteter Pakete@npm outdated@
+* ???: @npm outdated --all@
+* Anzeige Version eines Pakets: @npm list <package>@
+* Anzeige globaler Pakete: @npm list -g --depth 0@
+
+h3. Nutzung npm-check
+* Install: @npm install -g npm-check@
+* Anzeige aller veralteten Pakete: @npm-check@
+* Interaktiver Update-Modus: @npm-check -u@
