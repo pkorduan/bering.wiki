@@ -1,0 +1,3 @@
+*Achtung:* Durch die neuen Packages ist trotz der reduzierten Anzahl (184 vs 259) die Größe des Zip-Archivs von ca. 70 MiB auf ca. 100 MiB angestiegen.
+
+_Beachte_: Das Paket showdown ist recht alt und bringt deshalb veraltete Dependcies mit (y18n und yargs-parser)!
