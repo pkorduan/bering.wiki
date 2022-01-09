@@ -6,4 +6,4 @@ h2. Entwicklung
 
 [[2022: Update aller Packages]]
 
-[[Beringungsort]]
+[[Beringungsort-Entwicklung]]
