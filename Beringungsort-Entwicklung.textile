@@ -1,0 +1,8 @@
+@npm install jquery-ui-bundle@
+
+Edits:
+* render.js:
+** @window.jqueryUI = require('jquery-ui-bundle')@
+** @window.controllers.settingsOrt = require(path.join(controllersPath, 'settings_ort.js'))@
+* views/settings/edit.html
+* Neu: controllers/settings_ort.js
