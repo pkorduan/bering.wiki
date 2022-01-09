@@ -1,0 +1,8 @@
+Der Beringungsort lässt sich nun per Autocomplete wählen (nach Eingabe von mind. einem Buchstaben):
+!https://i.imgur.com/jR2AOAM.png!
+
+Anschließend werden die restlichen Angaben automatisch gesetzt, hier als Beispiel Insel Walfisch:
+!https://i.imgur.com/2cEjlAv.png!
+
+*Hinweis:
+Für Kieler Ort und Böhmke und Werder fehlten mir die meisten Angaben, deshalb sind die restlichen Felder hier leer.
