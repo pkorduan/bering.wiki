@@ -4,5 +4,6 @@ Edits:
 * render.js:
 ** @window.jqueryUI = require('jquery-ui-bundle')@
 ** @window.controllers.settingsOrt = require(path.join(controllersPath, 'settings_ort.js'))@
+* views/index.html: @<link rel="stylesheet" href="../../node_modules/jquery-ui-bundle/jquery-ui.css">@
 * views/settings/edit.html
 * Neu: controllers/settings_ort.js
